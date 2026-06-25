@@ -19,7 +19,8 @@ struct PageHeader: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: 15)
                         .stroke(lineWidth: 1)
-                        .fill(<#T##content: ShapeStyle##ShapeStyle#>)
+                        .fill(Color(hex: "CBCBDB"))
+                        .frame(width: 50, height: 50)
                 }
             }
             
