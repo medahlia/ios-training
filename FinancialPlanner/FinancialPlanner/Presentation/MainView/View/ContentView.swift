@@ -6,11 +6,16 @@ struct ContentView: View {
             HeaderView()
                 .zIndex(1)
             
-            ScrollView {
+            ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 19) {
                     MainViewContentHeader()
                     
-                    
+                    VStack(alignment: .leading, spacing: 19) {
+                        PaymentCard()
+                        PaymentCard()
+                        PaymentCard()
+                        PaymentCard()
+                    }
                 }
                 .padding(.top, 135)
             }
@@ -23,3 +28,6 @@ struct ContentView: View {
 #Preview {
     ContentView()
 }
+
+
+
