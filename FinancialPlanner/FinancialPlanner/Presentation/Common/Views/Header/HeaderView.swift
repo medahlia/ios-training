@@ -1,37 +1,59 @@
 import SwiftUI
 
 struct HeaderView: View {
+    var page: HeaderViewContent
+    
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
-                Text("500 000 $")
+                Text("\(page.totalPrice) $")
                     .openSans(.bold, 27)
                     .foregroundStyle(.white)
                 
                 Spacer()
                 
-                Button {
-                    //
-                } label: {
-                    ZStack {
-                        Circle()
-                            .fill(.appYellow)
-                            .frame(width: 25)
-                        Image(systemName: "plus")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 11)
-                            .foregroundStyle(.appBlack)
+                if page.pageType == .main {
+                    Button {
+                        //
+                    } label: {
+                        ZStack {
+                            Circle()
+                                .fill(.appYellow)
+                                .frame(width: 25)
+                            Image(systemName: "plus")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 11)
+                                .foregroundStyle(.appBlack)
+                        }
                     }
                 }
             }
             
             //?
             VStack(alignment: .leading) {
-                Text("Сума боргу")
-                    .openSans(.bold, 32)
+                HStack {
+                    Text(page.title)
+                        .openSans(.bold, 32)
+                    
+                    Spacer()
+                    
+                    if page.pageType == .paymentList {
+                        Button {
+                            //
+                        } label: {
+                            Image(systemName: "calendar")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 23, height: 23)
+                                .padding(.top, 4)
+                        }
+                    }
+                }
                 
-                Text("28 липня")
+                
+                
+                Text(page.date)
                     .openSans(.light, 16)
             }
             .foregroundStyle(.appYellow)
