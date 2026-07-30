@@ -3,7 +3,7 @@ import SwiftUI
 struct PaymentsView: View {
     var body: some View {
         ZStack(alignment: .top) {
-            HeaderView(page: <#T##HeaderViewContent#>)
+            HeaderView(page: HeaderViewContent(totalPrice: "25 000", title: "Платежів", date: "на серпень 2026", pageType: .paymentList))
                 .zIndex(1)
             
             ScrollView {
