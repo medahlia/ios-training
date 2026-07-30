@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HeaderView: View {
     var page: HeaderViewContent
+    var action: () -> Void
     
     var body: some View {
         VStack(alignment: .leading) {
@@ -14,7 +15,7 @@ struct HeaderView: View {
                 
                 if page.pageType == .main {
                     Button {
-                        //
+                        action()
                     } label: {
                         ZStack {
                             Circle()
@@ -40,7 +41,7 @@ struct HeaderView: View {
                     
                     if page.pageType == .paymentList {
                         Button {
-                            //
+                            action()
                         } label: {
                             Image(systemName: "calendar")
                                 .resizable()
@@ -64,5 +65,7 @@ struct HeaderView: View {
 }
 
 #Preview {
-    HeaderView(page: HeaderViewContent(totalPrice: "25 000", title: "Платежів", date: "на серпень 2026", pageType: .paymentList))
+    HeaderView(page: HeaderViewContent(totalPrice: "25 000", title: "Платежів", date: "на серпень 2026", pageType: .paymentList)) {
+        //
+    }
 }
