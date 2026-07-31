@@ -19,7 +19,7 @@ struct SolidButton: View {
                 .clipShape(Capsule())
                 .overlay {
                     Capsule()
-                        .stroke(solidColor, lineWidth: 1)
+                        .stroke(textColor, lineWidth: 1)
                 }
         }
     }

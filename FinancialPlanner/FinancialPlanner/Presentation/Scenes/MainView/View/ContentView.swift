@@ -1,10 +1,12 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State var isShowAddView: Bool = false
+    
     var body: some View {
         ZStack(alignment: .top) {
             HeaderView(page: HeaderViewContent(totalPrice: "500 000", title: "Сума боргу", date: "28 липня", pageType: .main), action: {
-                print("add")
+                isShowAddView.toggle()
             })
                 .zIndex(1)
             
@@ -25,6 +27,9 @@ struct ContentView: View {
         }
         .padding(.horizontal, 20)
         .background(.appBlack)
+        .sheet(isPresented: $isShowAddView) {
+            AddView()
+        }
     }
 }
 

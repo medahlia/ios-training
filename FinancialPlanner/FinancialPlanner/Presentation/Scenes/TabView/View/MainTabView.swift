@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct MainTabView: View {
-    @State var selectionPage: TabPage = .paymentList // 
+    @State var selectionPage: TabPage = .main // 
     
     // for custom TabView
     init() {
