@@ -47,7 +47,7 @@ struct PaymentCard: View {
             
             HStack(spacing: 4) {
                 FullButton(text: "Сплатити", fillColor: .appBlack, textColor: .white)
-                SolidButton(text: "Докладніше", solidColor: .appBlack, textColor: .appBlack)
+                SolidButton(text: "Докладніше", solidColor: .appBlack, backgroundColor: .clear, textColor: .appBlack)
             }
         }
         .padding(.horizontal, 12)
