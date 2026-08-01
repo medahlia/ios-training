@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ContentView: View {
     @State var isShowAddView: Bool = false
+    @State var payType: PayType = .monthly
+    @Binding var path: NavigationPath
     
     var body: some View {
         ZStack(alignment: .top) {
@@ -12,13 +14,19 @@ struct ContentView: View {
             
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 19) {
-                    MainViewContentHeader()
+                    MainViewContentHeader(payType: $payType)
                     
                     VStack(alignment: .leading, spacing: 19) {
-                        PaymentCard()
-                        PaymentCard()
-                        PaymentCard()
-                        PaymentCard()
+                        switch payType {
+                        case .monthly:
+                            PaymentCard(path: $path)
+                            PaymentCard(path: $path)
+                            PaymentCard(path: $path)
+                            PaymentCard(path: $path)
+                        case .oneTime:
+                            PaymentCard(path: $path)
+                            PaymentCard(path: $path)
+                        }
                     }
                 }
                 .padding(.top, 135)
@@ -33,9 +41,6 @@ struct ContentView: View {
     }
 }
 
-#Preview {
-    ContentView()
-}
-
-
-
+//#Preview {
+//    ContentView()
+//}

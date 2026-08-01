@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct PaymentCard: View {
+    @Binding var path: NavigationPath
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 10) {
@@ -47,7 +49,9 @@ struct PaymentCard: View {
             
             HStack(spacing: 4) {
                 FullButton(text: "Сплатити", fillColor: .appBlack, textColor: .white)
-                SolidButton(text: "Докладніше", solidColor: .appBlack, backgroundColor: .clear, textColor: .appBlack)
+                SolidButton(text: "Докладніше", solidColor: .appBlack, backgroundColor: .clear, textColor: .appBlack) {
+                    path.append(NavigationPage.details)
+                }
             }
         }
         .padding(.horizontal, 12)

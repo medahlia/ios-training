@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct MainViewContentHeader: View {
+    @Binding var payType: PayType
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack {
@@ -12,18 +14,18 @@ struct MainViewContentHeader: View {
                 
                 HStack(spacing: 16) {
                     Button {
-                        //
+                        payType = .monthly
                     } label: {
                         Text("щомісячно")
-                            .openSans(.bold, 12)
+                            .openSans(payType == .monthly ? .bold : .light, 12)
                             .foregroundStyle(.white)
                     }
                     
                     Button {
-                        //
+                        payType = .oneTime
                     } label: {
                         Text("разово")
-                            .openSans(.light, 12)
+                            .openSans(payType == .oneTime ? .bold : .light, 12)
                             .foregroundStyle(.white)
                     }
                 }
@@ -41,5 +43,5 @@ struct MainViewContentHeader: View {
 }
 
 #Preview {
-    MainViewContentHeader()
+    MainViewContentHeader(payType: .constant(.monthly))
 }
