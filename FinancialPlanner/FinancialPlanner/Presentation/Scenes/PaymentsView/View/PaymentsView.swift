@@ -1,11 +1,11 @@
 import SwiftUI
 
 struct PaymentsView: View {
+    @State var date: Date = .now
+    
     var body: some View {
         ZStack(alignment: .top) {
-            HeaderView(page: HeaderViewContent(totalPrice: "25 000", title: "Платежів", date: "на серпень 2026", pageType: .paymentList), action: {
-                print("show calendar")
-            })
+            HeaderView(page: HeaderViewContent(totalPrice: "25 000", title: "Платежів", date: date.withoutDayMonthYear, pageType: .paymentList), date: $date)
             .zIndex(1)
             
             ScrollView(showsIndicators: false) {

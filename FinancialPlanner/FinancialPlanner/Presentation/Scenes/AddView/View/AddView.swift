@@ -1,33 +1,49 @@
 import SwiftUI
 
-enum PayType {
-    case monthly
-    case oneTime
-}
-
 struct AddView: View {
     @State var nameText: String = ""
     @State var isNotificationSelected = false
     @State var payType: PayType = .monthly
     @State var date: Date = .now
     @State var isShowCalendar = false
+    @State var isAdded: Bool = true
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 25) {
+        VStack(alignment: .center, spacing: 25) {
+            Text("Add payment")
+                .openSans(.bold, 18)
+                .foregroundStyle(.appYellow)
+            
+            if !isAdded {
+                addViewContent
+            } else {
+                Spacer()
+                addSuccess
+                Spacer()
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 20)
+        .frame(maxWidth: .infinity)
+        .background(.appBlack)
+    }
+}
+
+#Preview {
+    AddView()
+}
+
+extension AddView {
+    var addViewContent: some View {
+        VStack(alignment: .center, spacing: 25) {
             VStack(alignment: .leading, spacing: 25) {
-                VStack(spacing: 25) {
-                    Text("Add payment")
-                        .openSans(.bold, 18)
-                        .foregroundStyle(.appYellow)
+                HStack(spacing: 23) {
+                    SolidButton(text: "Every month", solidColor: .appYellow, textColor: .appYellow, isFull: payType == .monthly) {
+                        payType = .monthly
+                    }
                     
-                    HStack(spacing: 23) {
-                        SolidButton(text: "Every month", solidColor: .appYellow, textColor: .appYellow, isFull: payType == .monthly) {
-                            payType = .monthly
-                        }
-                        
-                        SolidButton(text: "Разово", solidColor: .appYellow, textColor: .appYellow, isFull: payType == .oneTime) {
-                            payType = .oneTime
-                        }
+                    SolidButton(text: "Разово", solidColor: .appYellow, textColor: .appYellow, isFull: payType == .oneTime) {
+                        payType = .oneTime
                     }
                 }
                 
@@ -106,12 +122,21 @@ struct AddView: View {
             
             FullButton(text: "Add", fillColor: .appYellow, textColor: .appBlack)
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 20)
-        .background(.appBlack)
     }
 }
 
-#Preview {
-    AddView()
+extension AddView {
+    var addSuccess: some View {
+        VStack(spacing: 55) {
+            Image(systemName: "checkmark.circle")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 127, height: 127)
+                .foregroundStyle(.appYellow)
+            
+            Text("Платіж додано")
+                .openSans(.bold, 22)
+                .foregroundStyle(.appYellow)
+        }
+    }
 }

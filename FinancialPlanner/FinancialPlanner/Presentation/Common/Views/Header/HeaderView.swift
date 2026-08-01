@@ -2,7 +2,8 @@ import SwiftUI
 
 struct HeaderView: View {
     var page: HeaderViewContent
-    var action: () -> Void
+    var action: (() -> Void)?
+    @Binding var date: Date
     
     var body: some View {
         VStack(alignment: .leading) {
@@ -15,7 +16,7 @@ struct HeaderView: View {
                 
                 if page.pageType == .main {
                     Button {
-                        action()
+                        action?()
                     } label: {
                         ZStack {
                             Circle()
@@ -40,19 +41,20 @@ struct HeaderView: View {
                     Spacer()
                     
                     if page.pageType == .paymentList {
-                        Button {
-                            action()
-                        } label: {
-                            Image(systemName: "calendar")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 23, height: 23)
-                                .padding(.top, 4)
-                        }
+                        DatePicker("", selection: $date, displayedComponents: [.date])
+                            .frame(width: 22)
+                            .clipped()
+                            .overlay {
+                                Image(systemName: "calendar")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 25, height: 25)
+                                    //.padding()
+                                    .background(.appBlack)
+                                    .allowsHitTesting(false)
+                            }
                     }
                 }
-                
-                
                 
                 Text(page.date)
                     .openSans(.light, 16)
@@ -65,7 +67,5 @@ struct HeaderView: View {
 }
 
 #Preview {
-    HeaderView(page: HeaderViewContent(totalPrice: "25 000", title: "Платежів", date: "на серпень 2026", pageType: .paymentList)) {
-        //
-    }
+    HeaderView(page: HeaderViewContent(totalPrice: "25 000", title: "Платежів", date: "на серпень 2026", pageType: .paymentList), date: .constant(.now))
 }
