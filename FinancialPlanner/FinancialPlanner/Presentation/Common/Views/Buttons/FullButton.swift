@@ -5,9 +5,11 @@ struct FullButton: View {
     var fillColor: Color
     var textColor: Color
     
+    var action: (() -> Void)?
+    
     var body: some View {
         Button {
-            //
+            action?()
         } label: {
             Text(text)
                 .openSans(.regular, 12)

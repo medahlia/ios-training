@@ -6,7 +6,9 @@ struct AddView: View {
     @State var payType: PayType = .monthly
     @State var date: Date = .now
     @State var isShowCalendar = false
-    @State var isAdded: Bool = true
+    @State var isAdded: Bool = false
+    
+    @State var viewModel: AddViewModel = Assembly.createAddViewModel()
     
     var body: some View {
         VStack(alignment: .center, spacing: 25) {
@@ -29,9 +31,9 @@ struct AddView: View {
     }
 }
 
-#Preview {
-    AddView()
-}
+//#Preview {
+//    AddView()
+//}
 
 extension AddView {
     var addViewContent: some View {
@@ -120,7 +122,9 @@ extension AddView {
             
             Spacer()
             
-            FullButton(text: "Add", fillColor: .appYellow, textColor: .appBlack)
+            FullButton(text: "Add", fillColor: .appYellow, textColor: .appBlack) {
+                viewModel.createNewPayment()
+            }
         }
     }
 }
