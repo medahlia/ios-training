@@ -3,14 +3,15 @@ import CoreData
 
 struct PaymentMapper {
     static func toDomain(from entity: PaymentEntity) -> Payment {
-        var payment = Payment(id: entity.id ?? "",
+        var payment = Payment(id: entity.id,
                               type: PayType(rawValue: Int(entity.type)) ?? .monthly,
-                              title: entity.title ?? "",
-                              description: entity.descriptionText ?? "",
+                              title: entity.title,
+                              description: entity.descriptionText,
                               paymentAmount: entity.paymentAmount,
                               totalAmount: entity.totalAmount,
                               isNotificationEnable: entity.isNotificationEnable,
-                              createdAt: entity.createdAt ?? .now)
+                              createdAt: entity.createdAt,
+                              lastPay: entity.lastPay)
         
         return payment
     }
@@ -24,8 +25,11 @@ struct PaymentMapper {
         entity.descriptionText = from.description
         entity.paymentAmount = from.paymentAmount
         entity.totalAmount = from.totalAmount
+        entity.dueDay = Int16(from.dueDay ?? 0)
+        entity.dueDate = from.dueDate
         entity.isNotificationEnable = from.isNotificationEnable
         entity.createdAt = from.createdAt
+        entity.lastPay = from.lastPay
         
         return entity
     }
