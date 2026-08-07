@@ -1,14 +1,9 @@
 import SwiftUI
 
 struct AddView: View {
-    @State var nameText: String = ""
-    @State var isNotificationSelected = false
-    @State var payType: PayType = .monthly
-    @State var date: Date = .now
-    @State var isShowCalendar = false
-    @State var isAdded: Bool = false
     
-    @State var viewModel: AddViewModel = Assembly.createAddViewModel()
+    
+    @StateObject var viewModel: AddViewModel = Assembly.createAddViewModel()
     
     var body: some View {
         VStack(alignment: .center, spacing: 25) {
@@ -16,7 +11,7 @@ struct AddView: View {
                 .openSans(.bold, 18)
                 .foregroundStyle(.appYellow)
             
-            if !isAdded {
+            if !viewModel.isAdded {
                 addViewContent
             } else {
                 Spacer()
@@ -40,23 +35,23 @@ extension AddView {
         VStack(alignment: .center, spacing: 25) {
             VStack(alignment: .leading, spacing: 25) {
                 HStack(spacing: 23) {
-                    SolidButton(text: "Every month", solidColor: .appYellow, textColor: .appYellow, isFull: payType == .monthly) {
-                        payType = .monthly
+                    SolidButton(text: "Every month", solidColor: .appYellow, textColor: .appYellow, isFull: viewModel.payType == .monthly) {
+                        viewModel.payType = .monthly
                     }
                     
-                    SolidButton(text: "Разово", solidColor: .appYellow, textColor: .appYellow, isFull: payType == .oneTime) {
-                        payType = .oneTime
+                    SolidButton(text: "Разово", solidColor: .appYellow, textColor: .appYellow, isFull: viewModel.payType == .oneTime) {
+                        viewModel.payType = .oneTime
                     }
                 }
                 
-                switch payType {
+                switch viewModel.payType {
                 case .monthly:
                     HStack(spacing: 4) {
-                        DatePicker("", selection: $date, displayedComponents: [.date])
+                        DatePicker("", selection: $viewModel.date, displayedComponents: [.date])
                             .frame(width: 25)
                             .clipped()
                             .overlay {
-                                Text("\(date.day)")
+                                Text("\(viewModel.date.day)")
                                     .underline()
                                     .openSans(.bold, 16)
                                     .foregroundStyle(.appLightGreen)
@@ -76,11 +71,11 @@ extension AddView {
                             .openSans(.light, 14)
                             .foregroundStyle(.appLightGreen)
                         
-                        DatePicker("", selection: $date, displayedComponents: [.date])
+                        DatePicker("", selection: $viewModel.date, displayedComponents: [.date])
                             .frame(width: 150)
                             .clipped()
                             .overlay {
-                                Text(date.dayMonthYear)
+                                Text(viewModel.date.dayMonthYear)
                                     .underline()
                                     .openSans(.bold, 16)
                                     .foregroundStyle(.appLightGreen)
@@ -94,19 +89,19 @@ extension AddView {
             }
             
             VStack(alignment: .leading, spacing: 12) {
-                FieldView(placeholder: "Назва платежу", text: $nameText)
+                FieldView(placeholder: "Назва платежу", text: $viewModel.paymentName)
                 
-                switch payType {
+                switch viewModel.payType {
                 case .monthly:
                     HStack(spacing: 10) {
-                        FieldView(placeholder: "Загальна сума", text: $nameText)
-                        FieldView(placeholder: "Місячний платіж", text: $nameText)
+                        FieldView(placeholder: "Загальна сума", text: $viewModel.totalAmount, isPriceField: true)
+                        FieldView(placeholder: "Місячний платіж", text: $viewModel.paymentAmount, isPriceField: true)
                     }
                 case .oneTime:
-                    FieldView(placeholder: "Загальна сума", text: $nameText)
+                    FieldView(placeholder: "Загальна сума", text: $viewModel.totalAmount, isPriceField: true)
                 }
                 
-                FieldView(placeholder: "Опис", text: $nameText, isTextField: false)
+                FieldView(placeholder: "Опис", text: $viewModel.description, isTextField: false)
             }
             
             HStack {
@@ -116,7 +111,7 @@ extension AddView {
                 
                 Spacer()
                 
-                RadioButtonView(isSelected: $isNotificationSelected)
+                RadioButtonView(isSelected: $viewModel.isNotificationSelected)
             }
             .padding(.horizontal, 10)
             
