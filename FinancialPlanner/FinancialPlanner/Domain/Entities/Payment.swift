@@ -10,5 +10,6 @@ struct Payment: Identifiable {
     var dueDay: Int?
     var dueDate: Date?
     var isNotificationEnable: Bool
-    var createdAt: Date?
+    var createdAt: Date
+    var lastPay: Date?
 }
