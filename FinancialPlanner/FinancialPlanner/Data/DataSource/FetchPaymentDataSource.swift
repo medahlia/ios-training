@@ -1,5 +1,5 @@
 import Foundation
 
 protocol FetchPaymentDataSource {
-    func fetchPayment(from date: Date, completion: (Result<[Payment], Error>) -> Void) throws
+    func fetchPayments(from date: Date?, completion: (Result<[Payment], Error>) -> Void) throws
 }

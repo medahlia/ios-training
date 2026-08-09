@@ -2,13 +2,14 @@ import SwiftUI
 
 struct PaymentCard: View {
     @Binding var path: NavigationPath
+    var payment: Payment
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 10) {
                 VStack(alignment: .leading, spacing: 10) {
                     VStack(alignment: .leading, spacing: 5) {
-                        Text("Борг по кредиту")
+                        Text(payment.title)
                             .openSans(.bold, 24)
                         
                         HStack(spacing: 5) {
@@ -25,7 +26,7 @@ struct PaymentCard: View {
                 
                 HStack {
                     HStack(spacing: 5) {
-                        Text("$ 50")
+                        Text("$ \(payment.paymentAmount)")
                             .openSans(.bold, 18)
                         Text("/ month")
                             .openSans(.regular, 18)
@@ -36,7 +37,7 @@ struct PaymentCard: View {
                     HStack(spacing: 5) {
                         Text("сплатити до")
                             .openSans(.light, 12)
-                        Text("01.09")
+                        Text("\(payment.dueDay ?? 0)")
                             .openSans(.bold, 12)
                     }
                     .padding(.horizontal, 11)
